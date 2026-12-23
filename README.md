@@ -15,19 +15,30 @@ npm run build    # writes the static site into docs/
 
 ## How it is built
 
-- **React 18 + Vite**, no UI kit, no CSS framework.
+- **React 18 + Vite + Tailwind CSS v4**. No UI kit, no component library.
 - **Routes only in `src/App.jsx`** — `<Routes>` with three `<Route>`s and nothing else.
   The router (`HashRouter`), header, footer and phone order bar are mounted in `src/main.jsx`.
   Hash routing is used so the site works on GitHub Pages without a 404 rewrite rule.
 - **One component per element**, under `src/components`:
   - `layout/` header, nav, burger button, mobile menu, footer, order bar, scroll reset
   - `sections/` hero, about, info card, menu preview, menu column, dish, features, visit, page head, CTA
-  - `ui/` eyebrow, section heading, star rule, info row, feature, icons
+  - `ui/` eyebrow, section heading, star rule, info row, feature, button, icons
 - **Content in data files**: `src/data/business.js` (name, address, phone, hours, WhatsApp link)
   and `src/data/menu.js`. Change the business in one place.
-- **Styles**: `src/styles/tokens.css` holds the whole design system (colour, two type families,
-  type scale, 4 px spacing scale). `base.css` resets and base type. `components.css` styles the
-  components, mobile first.
+- **Styles: Tailwind CSS v4, CSS-first.** `@tailwindcss/vite` is in `vite.config.js`, and
+  `src/index.css` is the only stylesheet:
+  - `@import "tailwindcss";` — no `tailwind.config.js`, no `@tailwind base/components/utilities`.
+  - `@theme { … }` holds the design system as tokens: the palette (`--color-ink`, `--color-gold`,
+    `--color-cream` …), the two type families (`--font-display` Amiri, `--font-body` IBM Plex Sans
+    Arabic), the type scale (`--text-h1` … `--text-mark`), the spacing rhythm (`--spacing-section`,
+    `--spacing-gutter`), the widths (`--container-wrap`, `--container-measure`) and the five
+    breakpoints the layout uses (`nav`, `hero`, `feat`, `menu`, `phone`).
+  - `@layer base` sets only page-level defaults: body colours and type, heading family,
+    focus ring, selection, and the phone padding that keeps the order bar off the footer.
+  - Three `@utility` helpers exist because they are gradient recipes, not layout:
+    `bg-hero-glow`, `bg-page-glow`, `bg-visit-glow`. `ltr` isolates latin/numeric runs in RTL text.
+  - Everything else is Tailwind utilities written in the JSX, so the markup is the stylesheet.
+  - Tailwind v4 needs no PostCSS config and no autoprefixer; the Vite plugin does it.
 
 ## Deploy
 

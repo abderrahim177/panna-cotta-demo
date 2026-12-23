@@ -3,4 +3,3 @@ node_modules
 *.log
 .deploy_key
 .deploy_key.pub
-shoot.mjs

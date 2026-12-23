@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* ---------- design tokens ---------- */
+@theme {
+  /* colour: their identity, black + gold + cream */
+  --color-ink: #0b0b09;
+  --color-ink-raise: #131310;
+  --color-ink-card: #17170f;
+  --color-cream: #f4ede0;
+  --color-cream-soft: #cfc6b6;
+  --color-gold: #c8a24a;
+  --color-gold-light: #e3c176;
+  --color-line: rgba(244, 237, 224, 0.13);
+  --color-line-strong: rgba(244, 237, 224, 0.26);
+  --color-gold-line: rgba(200, 162, 74, 0.34);
+
+  /* two families, no more */
+  --font-display: "Amiri", "Times New Roman", serif;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+
+  /* type scale */
+  --text-label: 0.75rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --text-h2: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+  --text-h1: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);
+  --text-mark: clamp(3.4rem, 2rem + 7.4vw, 8.5rem);
+  --text-brand: clamp(1.3rem, 1.1rem + 0.9vw, 1.6rem);
+
+  /* spacing rhythm and widths */
+  --spacing-section: clamp(3.5rem, 6vw, 6rem);
+  --spacing-gutter: clamp(1.25rem, 5vw, 3rem);
+  --container-wrap: 72.5rem;
+  --container-measure: 34rem;
+
+  /* breakpoints the layout actually uses */
+  --breakpoint-phone: 45.0625rem;
+  --breakpoint-nav: 56rem;
+  --breakpoint-hero: 62rem;
+  --breakpoint-feat: 64rem;
+  --breakpoint-menu: 68rem;
+
+  --radius-xs: 2px;
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-ink text-cream font-body text-body leading-[1.75] antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-bold leading-[1.15];
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  /* room for the phone order bar */
+  @media (max-width: 45rem) {
+    body { padding-block-end: 4.5rem; }
+  }
+}
+
+/* latin and numeric runs keep their own direction */
+@utility ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@utility bg-hero-glow {
+  background-image:
+    radial-gradient(120% 90% at 78% 0%, rgba(200, 162, 74, 0.14), transparent 58%),
+    radial-gradient(90% 70% at 10% 100%, rgba(200, 162, 74, 0.06), transparent 60%);
+}
+
+@utility bg-page-glow {
+  background-image: radial-gradient(100% 100% at 80% 0%, rgba(200, 162, 74, 0.12), transparent 60%);
+}
+
+@utility bg-visit-glow {
+  background-image: linear-gradient(180deg, rgba(200, 162, 74, 0.08), transparent 55%);
+}

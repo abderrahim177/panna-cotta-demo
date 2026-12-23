@@ -12,9 +12,9 @@ export default function MenuPage() {
         lead="الأطباق اللي كنخدمو. الأثمنة كتبدل من وقت لوقت، علاش ما كتبناش هنا — سولنا فواتساب وكنقولو ليك الثمن دابا."
       />
 
-      <section className="section">
-        <div className="wrap">
-          <div className="menu-grid menu-grid--flow">
+      <section className="py-section">
+        <div className="mx-auto w-full max-w-wrap px-gutter">
+          <div className="grid gap-8 md:block md:columns-2 md:gap-16 md:[&>article]:mb-12 md:[&>article]:break-inside-avoid">
             {menu.map((category) => (
               <MenuColumn
                 key={category.id}
@@ -24,7 +24,7 @@ export default function MenuPage() {
               />
             ))}
           </div>
-          <p className="section__note" style={{ marginBlockStart: 'var(--s-7)' }}>
+          <p className="mt-12 max-w-measure text-lead text-cream-soft">
             ومشروبات باردة وساخنة مع كل طلب.
           </p>
         </div>

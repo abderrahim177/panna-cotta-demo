@@ -1,19 +1,19 @@
-import { Link } from 'react-router-dom'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import MenuColumn from './MenuColumn.jsx'
+import Button from '../ui/Button.jsx'
 import { menu } from '../../data/menu.js'
 
 export default function MenuPreview() {
   return (
-    <section className="section section--raised" id="menu">
-      <div className="wrap">
+    <section className="border-y border-line bg-ink-raise py-section" id="menu">
+      <div className="mx-auto w-full max-w-wrap px-gutter">
         <SectionHeading
           eyebrow="المينو"
           title="شنو كاين فالطبق"
           note="هادو بعض الأطباق من المينو. الأثمنة كتبدل، سولنا فواتساب ولا فالمحل."
         />
 
-        <div className="menu-grid menu-grid--three">
+        <div className="mt-12 grid gap-8 menu:grid-cols-3">
           {menu.slice(0, 3).map((category) => (
             <MenuColumn
               key={category.id}
@@ -24,10 +24,10 @@ export default function MenuPreview() {
           ))}
         </div>
 
-        <div className="menu-more">
-          <Link className="btn btn--ghost" to="/menu">
+        <div className="mt-12 flex">
+          <Button variant="ghost" to="/menu">
             المينو كامل
-          </Link>
+          </Button>
         </div>
       </div>
     </section>

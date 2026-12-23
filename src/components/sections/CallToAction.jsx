@@ -1,3 +1,4 @@
+import Button, { buttonIcon } from '../ui/Button.jsx'
 import WhatsAppIcon from '../ui/icons/WhatsAppIcon.jsx'
 import PhoneIcon from '../ui/icons/PhoneIcon.jsx'
 import StarRule from '../ui/StarRule.jsx'
@@ -5,28 +6,27 @@ import { business, whatsappLink } from '../../data/business.js'
 
 export default function CallToAction() {
   return (
-    <section className="section section--raised">
-      <div className="wrap">
+    <section className="border-y border-line bg-ink-raise py-section">
+      <div className="mx-auto w-full max-w-wrap px-gutter">
         <StarRule />
-        <h2 className="section__title">الطلب غير برسالة</h2>
-        <p className="section__note">
+        <h2 className="my-4 text-h2">الطلب غير برسالة</h2>
+        <p className="max-w-measure text-lead text-cream-soft">
           صيفط لينا شنو بغيت، ووقتاش، وواش غادي تاكل فالمحل ولا توصيل. حنا
           كنجاوبو فواتساب.
         </p>
-        <div className="hero__actions">
-          <a
-            className="btn btn--gold"
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button
             href={whatsappLink('السلام، بغيت نطلب')}
             target="_blank"
             rel="noreferrer"
           >
-            <WhatsAppIcon className="btn__icon" />
+            <WhatsAppIcon className={buttonIcon} />
             فواتساب
-          </a>
-          <a className="btn btn--ghost" href={business.phoneHref}>
-            <PhoneIcon className="btn__icon" />
+          </Button>
+          <Button variant="ghost" href={business.phoneHref}>
+            <PhoneIcon className={buttonIcon} />
             {business.phone}
-          </a>
+          </Button>
         </div>
       </div>
     </section>

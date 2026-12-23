@@ -2,9 +2,9 @@ import Dish from './Dish.jsx'
 
 export default function MenuColumn({ title, note, items }) {
   return (
-    <article className="menu-col">
-      <h3 className="menu-col__title">{title}</h3>
-      {note ? <p className="menu-col__note">{note}</p> : null}
+    <article className="border-t border-gold-line pt-4">
+      <h3 className="mb-4 font-display text-h3 text-cream">{title}</h3>
+      {note ? <p className="mb-4 text-small text-cream-soft">{note}</p> : null}
       <ul>
         {items.map((item) => (
           <Dish key={item} name={item} />

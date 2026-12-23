@@ -3,15 +3,15 @@ import InfoCard from './InfoCard.jsx'
 
 export default function AboutSection() {
   return (
-    <section className="section" id="about">
-      <div className="wrap">
+    <section className="py-section" id="about">
+      <div className="mx-auto w-full max-w-wrap px-gutter">
         <SectionHeading
           eyebrow="المطعم"
           title="ماكلة فبني ملال، من الظهر حتى منتصف الليل"
         />
 
-        <div className="about__grid">
-          <div className="about__body">
+        <div className="mt-12 grid gap-12 nav:grid-cols-[1.35fr_1fr] nav:items-start nav:gap-16">
+          <div className="[&>p]:max-w-measure [&>p]:text-cream-soft [&>p+p]:mt-4 [&>strong]:font-semibold [&>strong]:text-cream">
             <p>
               <strong>Panna Cotta</strong> مطعم فحي الشرف، شارع 3 مارس. كيقدم
               التاكو والبرغر، الطليان، وأطباق كاملة، وحلويات فآخر الوجبة.

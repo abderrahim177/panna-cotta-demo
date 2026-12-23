@@ -1,65 +1,71 @@
-import { Link } from 'react-router-dom'
 import Eyebrow from '../ui/Eyebrow.jsx'
+import Button, { buttonIcon } from '../ui/Button.jsx'
 import WhatsAppIcon from '../ui/icons/WhatsAppIcon.jsx'
 import { business, whatsappLink } from '../../data/business.js'
 
 export default function Hero() {
   return (
-    <section className="hero">
-      <div className="hero__inner wrap">
+    <section className="relative overflow-hidden border-b border-line bg-ink bg-hero-glow">
+      <div className="mx-auto grid w-full max-w-wrap gap-12 px-gutter pt-[clamp(3.5rem,9vw,8rem)] pb-[clamp(3rem,6vw,5rem)] hero:grid-cols-[minmax(0,1fr)_auto] hero:items-stretch">
         <div>
-          <div className="hero__eyebrow">
+          <div className="mb-6">
             <Eyebrow>
               {business.city} · {business.area}
             </Eyebrow>
           </div>
 
-          <h1 className="hero__mark">{business.name}</h1>
+          <h1 className="font-display text-mark leading-[0.92] font-bold tracking-[-0.01em] text-gold italic">
+            {business.name}
+          </h1>
 
-          <p className="hero__tagline">
+          <p className="mt-4 mb-8 flex items-center gap-3 text-label uppercase tracking-[0.34em] text-cream-soft">
             <span className="ltr">{business.tagline}</span>
-            <i aria-hidden="true">✦ ✦ ✦</i>
+            <i className="tracking-[0.3em] text-gold not-italic" aria-hidden="true">
+              ✦ ✦ ✦
+            </i>
           </p>
 
-          <p className="hero__lead">
+          <p className="max-w-[34rem] text-lead text-cream-soft">
             تاكو، برغر، سباغيتي، وأطباق كاملة. مطعم فبني ملال كيخدم من الظهر حتى
             منتصف الليل، مع توصيل وتاك أوت وتراس.
           </p>
 
-          <div className="hero__actions">
-            <a
-              className="btn btn--gold"
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button
               href={whatsappLink('السلام، بغيت نطلب من Panna Cotta')}
               target="_blank"
               rel="noreferrer"
             >
-              <WhatsAppIcon className="btn__icon" />
+              <WhatsAppIcon className={buttonIcon} />
               طلب فواتساب
-            </a>
-            <Link className="btn btn--ghost" to="/menu">
+            </Button>
+            <Button variant="ghost" to="/menu">
               شوف المينو
-            </Link>
+            </Button>
           </div>
 
-          <dl className="hero__facts">
-            <div className="fact">
-              <dt className="fact__label">الأوقات</dt>
-              <dd className="fact__value">
+          <dl className="mt-12 mb-4 grid gap-4 border-t border-line pt-6 sm:grid-cols-3 sm:gap-6">
+            <div className="grid gap-1">
+              <dt className="text-label uppercase tracking-[0.2em] text-gold">الأوقات</dt>
+              <dd className="text-small text-cream">
                 <span className="ltr">12:00 — 00:00</span> كل نهار
               </dd>
             </div>
-            <div className="fact">
-              <dt className="fact__label">الخدمات</dt>
-              <dd className="fact__value">توصيل · تاك أوت · تراس</dd>
+            <div className="grid gap-1">
+              <dt className="text-label uppercase tracking-[0.2em] text-gold">الخدمات</dt>
+              <dd className="text-small text-cream">توصيل · تاك أوت · تراس</dd>
             </div>
-            <div className="fact">
-              <dt className="fact__label">العنوان</dt>
-              <dd className="fact__value">{business.area}</dd>
+            <div className="grid gap-1">
+              <dt className="text-label uppercase tracking-[0.2em] text-gold">العنوان</dt>
+              <dd className="text-small text-cream">{business.area}</dd>
             </div>
           </dl>
         </div>
 
-        <p className="hero__edge ltr" aria-hidden="true">
+        <p
+          className="ltr hidden border-s border-line ps-4 text-label uppercase tracking-[0.42em] text-cream-soft [writing-mode:vertical-rl] hero:flex hero:items-start hero:justify-start hero:justify-self-end hero:self-stretch hero:border-gold-line hero:pr-2"
+          aria-hidden="true"
+        >
           {business.name} · Beni Mellal
         </p>
       </div>
