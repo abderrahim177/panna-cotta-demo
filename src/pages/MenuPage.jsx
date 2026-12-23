@@ -1,15 +1,19 @@
 import PageHead from '../components/sections/PageHead.jsx'
 import MenuColumn from '../components/sections/MenuColumn.jsx'
 import CallToAction from '../components/sections/CallToAction.jsx'
+import DishModal from '../components/menu/DishModal.jsx'
+import useDishDetail from '../hooks/useDishDetail.js'
 import { menu } from '../data/menu.js'
 
 export default function MenuPage() {
+  const { dish, open, close } = useDishDetail()
+
   return (
     <>
       <PageHead
         eyebrow="المينو"
         title="المينو"
-        lead="الأطباق اللي كنخدمو. الأثمنة كتبدل من وقت لوقت، علاش ما كتبناش هنا — سولنا فواتساب وكنقولو ليك الثمن دابا."
+        lead="الأطباق اللي كنخدمو. الأثمنة كتبدل من وقت لوقت، علاش ما كتبناش هنا. كليكي على أي طبق باش تشوف التفاصيل، وسولنا فواتساب على الثمن."
       />
 
       <section className="py-section">
@@ -21,6 +25,7 @@ export default function MenuPage() {
                 title={category.title}
                 note={category.note}
                 items={category.items}
+                onSelect={open}
               />
             ))}
           </div>
@@ -31,6 +36,8 @@ export default function MenuPage() {
       </section>
 
       <CallToAction />
+
+      <DishModal dish={dish} onClose={close} />
     </>
   )
 }

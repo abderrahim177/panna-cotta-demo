@@ -40,6 +40,23 @@ npm run build    # writes the static site into docs/
   - Everything else is Tailwind utilities written in the JSX, so the markup is the stylesheet.
   - Tailwind v4 needs no PostCSS config and no autoprefixer; the Vite plugin does it.
 
+## Dish detail modal
+
+On the menu (and the menu preview on the home page) every dish row is a button that opens
+`src/components/menu/DishModal.jsx`: a blurred backdrop plus a card with the dish name,
+category, description, the price line ("اسأل عن الثمن") and a WhatsApp order button that
+carries the dish name in the message.
+
+- One component per element: `DishModal` (behaviour: portal, scroll lock, Escape, focus
+  trap, enter/exit transition), `DishBackdrop`, `DishCard`, `DishCloseButton`,
+  `DishDetailRow`, `DishOrderAction`.
+- The open dish is held by `src/hooks/useDishDetail.js`, used by `pages/MenuPage.jsx` and
+  `sections/MenuPreview.jsx`. `App.jsx` stays routes-only.
+- Dialog semantics: `role="dialog"`, `aria-modal`, labelled by the dish name and described
+  by its description; focus moves into the card on open and back to the dish row on close.
+  Escape, the X button and a backdrop click all close; clicks inside the card do not.
+- No animation library: the transition is Tailwind utilities on opacity/transform.
+
 ## Deploy
 
 The built site lives in `docs/`, so GitHub Pages can serve it from the `main` branch,
