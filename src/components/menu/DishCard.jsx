@@ -21,7 +21,7 @@ export default function DishCard({ dish, visible, titleId, descId, dialogRef, on
 
       <div className="pe-12">
         <Eyebrow>{dish.category}</Eyebrow>
-        <h2 id={titleId} className="mt-3 text-h3 text-cream">
+        <h2 id={titleId} className="mt-3 text-h2 text-cream">
           {dish.name}
         </h2>
       </div>
@@ -30,7 +30,7 @@ export default function DishCard({ dish, visible, titleId, descId, dialogRef, on
         <StarRule />
       </div>
 
-      <p id={descId} className="text-body text-cream-soft">
+      <p id={descId} className="text-pretty text-lead text-cream-soft">
         {dish.desc}
       </p>
 
