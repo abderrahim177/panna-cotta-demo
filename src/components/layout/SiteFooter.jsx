@@ -5,7 +5,7 @@ import { nav } from '../../data/nav.js'
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-ink pt-16 pb-8">
+    <footer className="border-t border-line bg-ink/92 pt-16 pb-8">
       <div className="mx-auto w-full max-w-wrap px-gutter">
         <div className="grid gap-8 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>
