@@ -228,3 +228,43 @@
   .bd-blob--mid { filter: blur(4px); }
   .bd-blob--far { filter: blur(10px); }
 }
+
+/* the site-wide layer is fixed, so it never leaves the viewport */
+.bd-field--site {
+  position: absolute;
+}
+
+/* this layer sits behind body copy on every screen, so its nearest glass shape
+   keeps a quieter edge than the one that used to live inside the hero */
+.bd-field--site .bd-blob--near {
+  background: radial-gradient(115% 105% at 28% 16%, rgba(227, 193, 118, 0.18), rgba(200, 162, 74, 0.04) 42%, rgba(200, 162, 74, 0) 72%);
+  box-shadow: inset 0 0 0 1px rgba(227, 193, 118, 0.2);
+}
+
+/* ---------- scroll reveal ----------
+   The hook only ever adds [data-reveal] to a block it has measured below the
+   fold, so the untouched state is the visible one: no JS, no observer, or
+   reduced motion all mean "just show it". Transform and opacity only, and the
+   space is already reserved, so nothing shifts. */
+
+[data-reveal] {
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+[data-reveal='in'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { transition: none; }
+  [data-reveal='pending'] { opacity: 1; transform: none; }
+}
