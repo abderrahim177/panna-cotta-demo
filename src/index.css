@@ -93,3 +93,138 @@
 @utility bg-visit-glow {
   background-image: linear-gradient(180deg, rgba(200, 162, 74, 0.08), transparent 55%);
 }
+
+/* ---------- ambient backdrop: gold light, glass blobs, waves ----------
+   Everything here is transform/opacity only (plus one border-radius morph),
+   so the layers stay on the compositor. They pause offscreen, and hold
+   completely still for prefers-reduced-motion. */
+
+@keyframes bd-drift-1 {
+  0%, 100% { transform: translate3d(-2%, 0, 0) scale(1.04); }
+  50% { transform: translate3d(3%, 2.5%, 0) scale(1.12); }
+}
+
+@keyframes bd-drift-2 {
+  0%, 100% { transform: translate3d(2%, 1%, 0) scale(1.1); }
+  50% { transform: translate3d(-3%, -2%, 0) scale(1.02); }
+}
+
+@keyframes bd-drift-3 {
+  0%, 100% { transform: translate3d(-1%, 1.5%, 0) scale(1.06); }
+  50% { transform: translate3d(2%, -2%, 0) scale(1.14); }
+}
+
+@keyframes bd-morph-1 {
+  0%, 100% {
+    transform: rotate(-5deg) scale(1);
+    border-radius: 46% 54% 58% 42% / 48% 42% 58% 52%;
+  }
+  50% {
+    transform: rotate(4deg) scale(1.05);
+    border-radius: 58% 42% 44% 56% / 52% 58% 42% 48%;
+  }
+}
+
+@keyframes bd-float-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+  50% { transform: translate3d(2.5%, -3.5%, 0) rotate(-4deg); }
+}
+
+@keyframes bd-float-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-3%, 2.5%, 0) scale(1.08); }
+}
+
+@keyframes bd-wave {
+  0%, 100% { transform: translate3d(-1.4%, 0, 0); }
+  50% { transform: translate3d(1.4%, -1.6%, 0); }
+}
+
+.bd-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(clamp(48px, 7vw, 96px));
+  will-change: transform;
+}
+
+.bd-glow--gold {
+  background: radial-gradient(closest-side, rgba(227, 193, 118, 0.2), rgba(200, 162, 74, 0.05) 52%, transparent 76%);
+}
+
+.bd-glow--cream {
+  background: radial-gradient(closest-side, rgba(244, 237, 224, 0.07), rgba(244, 237, 224, 0.02) 60%, transparent 82%);
+}
+
+.bd-glow--deep {
+  background: radial-gradient(closest-side, rgba(200, 162, 74, 0.1), rgba(200, 162, 74, 0.02) 58%, transparent 80%);
+}
+
+.bd-blob {
+  position: absolute;
+  border-radius: 46% 54% 58% 42% / 48% 42% 58% 52%;
+  will-change: transform;
+}
+
+.bd-blob--near {
+  background:
+    radial-gradient(115% 105% at 28% 16%, rgba(227, 193, 118, 0.26), rgba(200, 162, 74, 0.06) 42%, rgba(200, 162, 74, 0) 72%);
+  box-shadow: inset 0 0 0 1px rgba(227, 193, 118, 0.38);
+  filter: blur(0.5px);
+}
+
+.bd-blob--mid {
+  background: radial-gradient(120% 110% at 30% 20%, rgba(244, 237, 224, 0.07), rgba(200, 162, 74, 0.02) 46%, transparent 74%);
+  box-shadow: inset 0 0 0 1px rgba(200, 162, 74, 0.2);
+  filter: blur(2px);
+}
+
+.bd-blob--far {
+  background: radial-gradient(120% 120% at 45% 35%, rgba(200, 162, 74, 0.08), rgba(200, 162, 74, 0.01) 60%, transparent 80%);
+  box-shadow: inset 0 0 0 1px rgba(200, 162, 74, 0.14);
+  filter: blur(7px);
+}
+
+.bd-grain {
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='bd-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23bd-noise)'/%3E%3C/svg%3E");
+}
+
+.bd-vignette {
+  background: radial-gradient(130% 110% at 50% 0%, rgba(11, 11, 9, 0) 62%, rgba(11, 11, 9, 0.34) 100%);
+}
+
+.bd-anim {
+  animation-duration: 52s;
+  animation-timing-function: var(--ease-soft);
+  animation-iteration-count: infinite;
+}
+
+.bd-drift-1 { animation-name: bd-drift-1; animation-duration: 58s; }
+.bd-drift-2 { animation-name: bd-drift-2; animation-duration: 72s; }
+.bd-drift-3 { animation-name: bd-drift-3; animation-duration: 64s; }
+.bd-morph-1 { animation-name: bd-morph-1; animation-duration: 36s; }
+.bd-float-2 { animation-name: bd-float-2; animation-duration: 46s; }
+.bd-float-3 { animation-name: bd-float-3; animation-duration: 40s; }
+.bd-wave { animation-name: bd-wave; animation-duration: 78s; }
+
+.bd-field--page {
+  opacity: 0.9;
+}
+
+/* nothing moves while the section is offscreen */
+.bd-field[data-active='false'] .bd-anim {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-field .bd-anim {
+    animation: none;
+  }
+}
+
+@media (max-width: 45rem) {
+  .bd-glow { filter: blur(44px); }
+  .bd-blob--mid { filter: blur(4px); }
+  .bd-blob--far { filter: blur(10px); }
+}
