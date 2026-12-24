@@ -2,13 +2,14 @@ import Button, { buttonIcon } from '../ui/Button.jsx'
 import WhatsAppIcon from '../ui/icons/WhatsAppIcon.jsx'
 import PhoneIcon from '../ui/icons/PhoneIcon.jsx'
 import PinIcon from '../ui/icons/PinIcon.jsx'
+import Reveal from '../ui/Reveal.jsx'
 import { business, whatsappLink } from '../../data/business.js'
 
 export default function VisitSection() {
   return (
     <section className="py-section [.page-head+&]:pt-[clamp(2.25rem,4.5vw,3.5rem)]" id="visit">
       <div className="mx-auto w-full max-w-wrap px-gutter">
-        <div className="grid gap-12 border border-gold-line bg-ink-raise bg-visit-glow p-[clamp(1.5rem,4vw,3.5rem)]">
+        <Reveal className="grid gap-12 border border-gold-line bg-ink-raise/80 bg-visit-glow p-[clamp(1.5rem,4vw,3.5rem)]">
           <div className="grid gap-8 nav:grid-cols-2 nav:gap-16">
             <div>
               <p className="mb-3 text-label uppercase tracking-[0.24em] text-gold">العنوان</p>
@@ -50,7 +51,7 @@ export default function VisitSection() {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

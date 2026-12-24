@@ -1,5 +1,6 @@
 import SectionHeading from '../ui/SectionHeading.jsx'
 import InfoCard from './InfoCard.jsx'
+import Reveal from '../ui/Reveal.jsx'
 
 export default function AboutSection() {
   return (
@@ -11,7 +12,10 @@ export default function AboutSection() {
         />
 
         <div className="mt-12 grid gap-12 nav:grid-cols-[1.35fr_1fr] nav:items-start nav:gap-16">
-          <div className="[&>p]:max-w-measure [&>p]:text-cream-soft [&>p+p]:mt-4 [&>strong]:font-semibold [&>strong]:text-cream">
+          <Reveal
+            delay={70}
+            className="[&>p]:max-w-measure [&>p]:text-cream-soft [&>p+p]:mt-4 [&>strong]:font-semibold [&>strong]:text-cream"
+          >
             <p>
               <strong>Panna Cotta</strong> مطعم فحي الشرف، شارع 3 مارس. كيقدم
               التاكو والبرغر، الطليان، وأطباق كاملة، وحلويات فآخر الوجبة.
@@ -20,9 +24,11 @@ export default function AboutSection() {
               تقدر تاكل فالمحل فتراس، ولا تدي الطلب معاك (تاك أوت)، ولا تطلب
               توصيل حتى لباب الدار. وباش تحجز طاولة، غير صيفط رسالة فواتساب.
             </p>
-          </div>
+          </Reveal>
 
-          <InfoCard />
+          <Reveal delay={140}>
+            <InfoCard />
+          </Reveal>
         </div>
       </div>
     </section>

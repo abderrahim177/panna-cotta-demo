@@ -1,5 +1,6 @@
 import SectionHeading from '../ui/SectionHeading.jsx'
 import Feature from '../ui/Feature.jsx'
+import Reveal from '../ui/Reveal.jsx'
 import DeliveryIcon from '../ui/icons/DeliveryIcon.jsx'
 import BagIcon from '../ui/icons/BagIcon.jsx'
 import TerraceIcon from '../ui/icons/TerraceIcon.jsx'
@@ -36,8 +37,10 @@ export default function FeaturesSection() {
       <div className="mx-auto w-full max-w-wrap px-gutter">
         <SectionHeading eyebrow="كيفاش تطلب" title="أربع طرق باش تاكل عندنا" />
         <div className="mt-12 grid gap-8 sm:grid-cols-2 feat:grid-cols-4">
-          {features.map((feature) => (
-            <Feature key={feature.title} {...feature} />
+          {features.map((feature, index) => (
+            <Reveal key={feature.title} delay={Math.min(index, 3) * 70}>
+              <Feature {...feature} />
+            </Reveal>
           ))}
         </div>
       </div>

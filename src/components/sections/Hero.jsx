@@ -1,13 +1,11 @@
 import Eyebrow from '../ui/Eyebrow.jsx'
 import Button, { buttonIcon } from '../ui/Button.jsx'
 import WhatsAppIcon from '../ui/icons/WhatsAppIcon.jsx'
-import BackgroundField from '../background/BackgroundField.jsx'
 import { business, whatsappLink } from '../../data/business.js'
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-ink">
-      <BackgroundField variant="hero" />
+    <section className="relative overflow-hidden border-b border-line">
       <div className="relative z-10 mx-auto grid w-full max-w-wrap gap-12 px-gutter pt-[clamp(3.5rem,9vw,8rem)] pb-[clamp(3rem,6vw,5rem)] hero:grid-cols-[minmax(0,1fr)_auto] hero:items-stretch">
         <div>
           <div className="mb-6">
