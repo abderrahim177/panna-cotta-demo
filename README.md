@@ -23,6 +23,15 @@ npm run build    # writes the static site into docs/
   - `layout/` header, nav, burger button, mobile menu, footer, order bar, scroll reset
   - `sections/` hero, about, info card, menu preview, menu column, dish, features, visit, page head, CTA
   - `ui/` eyebrow, section heading, star rule, info row, feature, button, icons
+- **Backdrop**: `components/background/` holds the ambient layer — `SiteBackdrop` (fixed, mounted
+  once in `main.jsx`, so it is the same light on every route and never restarts on navigation),
+  `BackgroundField`, `AuroraGlow`, `BlobCluster`, `WaveBands`. CSS keyframes only, paused while
+  offscreen, still under `prefers-reduced-motion`. Sections that used to paint over it with an
+  opaque fill now use a translucent one.
+- **Scroll reveal**: `hooks/useReveal.js` + `ui/Reveal.jsx`. The safe default is visible: a block is
+  hidden only after the hook has measured it below the fold, with one shared IntersectionObserver
+  that unobserves each block as it reveals. No scroll listeners, transform and opacity only, and
+  nothing at all when JS, the observer or motion is unavailable.
 - **Content in data files**: `src/data/business.js` (name, address, phone, hours, WhatsApp link)
   and `src/data/menu.js`. Change the business in one place.
 - **Styles: Tailwind CSS v4, CSS-first.** `@tailwindcss/vite` is in `vite.config.js`, and
